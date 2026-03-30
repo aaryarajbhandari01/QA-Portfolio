@@ -12,8 +12,10 @@ SELECT fName, lName, email
 FROM Customer
 ORDER BY lName ASC;
 ```
+
 <img width="1284" height="572" alt="image" src="https://github.com/user-attachments/assets/3389bebc-c3c3-4ca8-973e-b05122836b65" />
 
+---
 
 ## Facility count
 
@@ -21,8 +23,10 @@ ORDER BY lName ASC;
 SELECT COUNT(*) AS total_facilities 
 FROM Facility;
 ```
+
 <img width="1278" height="558" alt="image" src="https://github.com/user-attachments/assets/56561143-36f5-4595-9edc-dfe80247afa9" />
 
+---
 
 ## Facilities with requirements and prices
 
@@ -30,8 +34,10 @@ FROM Facility;
 SELECT facilityName as Facility, requirement, price 
 FROM Facility;
 ```
+
 <img width="1284" height="542" alt="image" src="https://github.com/user-attachments/assets/80aa3088-4445-425c-9dc0-447d4d28f42d" />
 
+---
 
 ## Merchandise with price inder $30
 
@@ -40,8 +46,10 @@ SELECT merchName, price
 FROM Merchandise
 WHERE price < 30;
 ```
+
 <img width="1246" height="590" alt="image" src="https://github.com/user-attachments/assets/78eb8709-7514-4ce4-b74b-85a6627b2abc" />
 
+---
 
 ## Bookings on Monday
 
@@ -50,8 +58,10 @@ SELECT *
 FROM Booking
 WHERE DAYOFWEEK(bookingDate) = 2;
 ```
+
 <img width="1150" height="564" alt="image" src="https://github.com/user-attachments/assets/85be5e8b-769d-423a-a9b1-70f339dd03d2" />
 
+---
 
 ## Confirmed bookings for a specific facility ordered by date and time
 
@@ -61,7 +71,10 @@ FROM Booking
 WHERE facilityID = 1 AND bStatus = 'confirm'
 ORDER BY bookingDate, bookingTime;
 ```
+
 <img width="1280" height="644" alt="image" src="https://github.com/user-attachments/assets/88bde569-8e37-4753-b7f6-f2d30e36a509" />
+
+---
 
 
 

@@ -6,6 +6,7 @@ Example queries below use subqueries to identify:
 
 ## Facilities booked more than once
 ```sql
+SELECT facilityName
 FROM Facility
 WHERE facilityID IN (
     SELECT facilityID

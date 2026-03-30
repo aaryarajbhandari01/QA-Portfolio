@@ -1,7 +1,7 @@
 # 📊 GROUP BY Queries
 
 ### Aggregation & Analysis
-The following example queries extract insights across entities of the example database (Sports) using MySQL.
+The following example queries extract insights across entities of the example database (Sports) using MySQL [View GRD Diagram](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/docs/GRD.png).
 
 ## 1. Total order per Customer
 

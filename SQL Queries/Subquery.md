@@ -2,7 +2,7 @@
 
 ### Finding Missing Relationships
 
-Example queries below use subqueries to identify:
+Example queries below use subqueries on example database (Sports) using MySQL ([View GRD Diagram](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/docs/GRD.png)) to identify:
 
 ## Facilities booked more than once
 ```sql

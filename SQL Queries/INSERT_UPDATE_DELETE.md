@@ -1,7 +1,7 @@
 ### ✏️ CREATE/ INSERT / UPDATE / DELETE Queries
 
 The following .sql files contain scripts for modifying the example database (Sports) using MySQL.
-(Find the GRD for Database here)
+[View GRD Diagram](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/docs/GRD.png)
   
 ## Sample output captured from DBeaver. 
 

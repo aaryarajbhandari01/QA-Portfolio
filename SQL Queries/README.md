@@ -9,7 +9,7 @@
 * **Manager** → Subset of staff with departments
 * **Facility** → Sports facilities with pricing and requirements
 * **Booking** → Tracks reservations (date, time, status)
-* **Order** → Customer purchase records
+* **Orders** → Customer purchase records
 * **OrderMerch** → Many-to-many relationship for orders and products
 * **Merchandise** → Items available for sale
 
@@ -20,7 +20,7 @@
 * One **Customer → Many Bookings**
 * One **Customer → Many Orders**
 * One **Facility → Many Bookings**
-* One **Order → Many Merchandise Items**
+* One **Orders → Many Merchandise Items**
 * One **Staff → Manages Bookings**
 * One **Manager → Must exist in Staff (FK constraint)**
 

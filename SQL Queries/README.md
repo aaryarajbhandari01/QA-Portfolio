@@ -1,7 +1,11 @@
-# Database Testing
+# SQL Testing
 
-This folder focuses on testing a sample **Sports Database** using MySQL. It demonstrates database creation, data insertion, query execution, and testing, which includes error and constraint verification.
-
+This project explores SQL queries and testing on a sample **Sports Database** using MySQL. It showcases:
+- Designing tables with constraints and relationships  
+- Performing CRUD operations with data validation  
+- Retrieving and analysing data using SELECT, JOIN, GROUP BY, and subqueries  
+- Testing error scenarios to ensure data integrity and constraint enforcement
+  
 ---
 
 ## 📂 Repository Structure
@@ -56,7 +60,6 @@ This folder focuses on testing a sample **Sports Database** using MySQL. It demo
 
 The **Graphical Relational Diagram (GRD)** for the database is available here:
 
-![GRD Diagram](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/docs/GRD.png)
 
 [View Full-Size GRD Diagram](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/docs/GRD.png)
 
@@ -66,6 +69,9 @@ The **Graphical Relational Diagram (GRD)** for the database is available here:
 
 - The testing covers **valid and invalid scenarios** to demonstrate enforcement of data integrity, constraints, and relational logic.
 - Screenshots of DBeaver output are included to provide visual validation of each scenario.
+  
+---
 
+All queries executed and verified in DBeaver using the Sports sample database.
 
-
+---

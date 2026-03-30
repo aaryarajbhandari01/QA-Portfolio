@@ -28,7 +28,7 @@ This project explores SQL queries and testing on a sample **Sports Database** us
 
 2. **Basic Data Retrieval**
    - SELECT queries with filtering and ordering
-   - [View SELECT_Queries.md)(https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/CREATE_INSERT_UPDATE_D](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/SELECT_Queries.md)
+   - [View SELECT_Queries.md](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/SELECT_Queries.md)
    - 
 3. **GROUP BY Queries**
    - Aggregation examples (COUNT, SUM, AVG, MIN, MAX)

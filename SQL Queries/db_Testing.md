@@ -1,6 +1,7 @@
 # Testing Database
 
 The following queries test the SQL error scenarios and constraint enforcement in the Sports Database.
+[View GRD Diagram](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/docs/GRD.png)
 
 **Tested Constraints & Scenarios:**
 - Duplicate Primary Key

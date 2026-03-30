@@ -1,6 +1,7 @@
 # 📊 GROUP BY Queries
 
 ### Aggregation & Analysis
+The following example queries extract insights across entities of the example database (Sports) using MySQL.
 
 ## 1. Total order per Customer
 

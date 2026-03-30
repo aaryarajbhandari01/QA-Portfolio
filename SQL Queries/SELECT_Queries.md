@@ -1,7 +1,8 @@
 # 📄 SELECT Queries
 
 ### Basic Data Retrieval, Filtering, Ordering
-The following queries demonstrate simple retrieval, filtering with conditions, and ordering results:
+The following queries demonstrate simple retrieval, filtering with conditions, and ordering results for the Sports DB. 
+[View GRD Diagram](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/docs/GRD.png)
 
 
 

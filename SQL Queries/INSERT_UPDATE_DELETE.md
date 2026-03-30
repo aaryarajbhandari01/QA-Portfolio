@@ -1,13 +1,22 @@
-# ✏️ INSERT / UPDATE / DELETE Queries
+### ✏️ CREATE/ INSERT / UPDATE / DELETE Queries
 
-
+The following .sql files contain scripts for modifying the example database (Sports) using MySQL.
+(Find the GRD for Database here)
+- Create Table:
+- Insert Table:
+- Update Table:
+- Delete Table:
+  
+### Sample output captured from DBeaver. 
 
 ## Insert Customer
-```sql
-INSERT INTO Customer VALUES
+
+INSERT INTO Customer (customerID, fName, lName, email, age, phoneNo) VALUES
 (1, 'Alice', 'Smith', 'alice.smith@email.com', 28, '0412345678'),
-(2, 'Bob', 'Johnson', 'bob.johnson@email.com', 32, '0423456789');
-```
+(2, 'Bob', 'Johnson', 'bob.johnson@email.com', 35, '0423456789'),
+(3, 'Charlie', 'Lee', 'charlie.lee@email.com', 22, '0434567890');
+
+
 
 ## Insert Staff
 ```sql

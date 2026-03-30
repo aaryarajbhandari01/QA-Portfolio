@@ -28,6 +28,9 @@ SELECT * FROM cus_booking_order;
 
 <img width="1634" height="884" alt="image" src="https://github.com/user-attachments/assets/c3c29e87-ded6-44c1-b302-24805d301601" />
 
+### Created View:
+  <img width="466" height="302" alt="image" src="https://github.com/user-attachments/assets/c774b52b-f4c9-4662-9037-704768f54373" />
+
 - Note: The above view combines customer booking and order information into a single cus_booking_order view for easier reporting.
 ---
 

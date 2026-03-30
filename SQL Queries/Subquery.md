@@ -1,8 +1,9 @@
 # Subqueries 
 
 ### Finding Missing Relationships
+The following example subqueries use the result of one query as input in another. In testing, it is useful when validating data integrity, implementing complex test conditions, and verifying data relationships across multiple tables
 
-Example queries below use subqueries on example database (Sports) using MySQL ([View GRD Diagram](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/docs/GRD.png)) to identify:
+The queries below use the example database (Sports) using MySQL ([View GRD Diagram](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/docs/GRD.png)) to identify:
 
 ## Facilities booked more than once
 ```sql

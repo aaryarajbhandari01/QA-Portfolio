@@ -22,6 +22,7 @@ VALUES (1, 'Duplicate', 'User', 'dup@email.com', 25, '0400000000');
 ```
 
 **Expected**: Error – Duplicate entry '1' for key 'PRIMARY'.
+
 **Result**: Primary key uniqueness has been enforced.
 
 <details>
@@ -42,6 +43,7 @@ VALUES ('2026-03-26', '11:00:00', 'confirm', 99, 99, 99);
 ```
 
 **Expected**: Error – Cannot add or update a child row: a foreign key constraint fails.
+
 **Result**: Foreign key integrity has been maintained.
 
 <details>
@@ -62,6 +64,7 @@ VALUES (3, 'Test', 'User', 'Trainer', -5000, '0400000000');
 ```
 
 **Expected**: Error – CHECK constraint failed.
+
 **Result**: Column level data validation has been enforced.
 
 <details>
@@ -82,6 +85,7 @@ VALUES (NULL, 'Invalid');
 ```
 
 **Expected**: Error – Column 'customerID' cannot be null.
+
 **Result**: NOT NULL enforcement works.
 
 <details>
@@ -102,6 +106,7 @@ FROM Customer;
 ```
 
 **Expected**: Error – Unknown column 'non_existing_column' in 'field list'.
+
 **Result**: Query validation.
 
 <details>
@@ -122,6 +127,7 @@ VALUES ('ABC', 'John', 'Doe', 'Trainer', 50000, '0412345678');
 ```
 
 **Expected**: Error – Incorrect integer value: 'ABC' for column 'staffID'.
+
 **Result**: Data type constraint enforced.
 
 <details>
@@ -142,6 +148,7 @@ VALUES ('2026-03-27', '09:00:00', 'rescheduled', 1, 1, 101);
 ```
 
 **Expected**:  Error – CHECK constraint failed.
+
 **Result**: Only valid values for enumerated data are allowed.
 
 <details>

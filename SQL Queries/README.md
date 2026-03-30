@@ -20,7 +20,7 @@ This folder focuses on testing a sample **Sports Database** using MySQL. It demo
    - Tables with constraints
    - Relationships and foreign keys
    - Data manipulation and CRUD testing for Customer, Staff, Facility, Merchandise, Orders, OrderMerch, and Booking
-   - [View]([https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/docs/GRD.png](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/CREATE_INSERT_UPDATE_DELETE.md))
+   - [View](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/docs/GRD.png](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/CREATE_INSERT_UPDATE_DELETE.md)
 2. **Basic Data Retrieval**
    - SELECT queries with filtering and ordering
    - https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/SELECT_Queries.md

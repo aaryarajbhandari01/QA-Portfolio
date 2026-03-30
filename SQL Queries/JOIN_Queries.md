@@ -2,6 +2,7 @@
 
 ### Relational Logic Across Multiple Tables
 The queries below in the Sports sample database explore relationships across tables.
+[View GRD Diagram](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/docs/GRD.png)
 
 ## 1. Average age of customers with bookings
 ```sql

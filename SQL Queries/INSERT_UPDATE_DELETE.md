@@ -5,7 +5,9 @@ The following .sql files contain scripts for modifying the example database (Spo
   
 ## Sample output captured from DBeaver. 
 
-## <details>
+## Create Query
+
+<details>
   <summary> Create Queries for All Other Tables</summary>
 
   ```sql
@@ -95,7 +97,9 @@ CREATE TABLE Booking (
 ---
 
 
-## <details>
+## Example Insert 
+
+<details>
   <summary> Insert Queries for All Other Tables</summary>
   
 ## Insert Customer

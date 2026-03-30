@@ -52,7 +52,7 @@ Result page should display quiz outcome successfully, and no backend error shoul
 
 ### Attachments
 
-DEF 101 - Learner- Quiz -> Theme 4 Result - Null Property Error.png 
+[DEF 101 - Learner- Quiz -> Theme 4 Result - Null Property Error.png](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/Bug%20Report/DEF%20101%20-%20Learner-%20Quiz%20-%3E%20Theme%204%20Result%20-%20Null%20Property%20Error%20.png) 
 
 ---
 

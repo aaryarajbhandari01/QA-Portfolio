@@ -76,5 +76,18 @@ ORDER BY bookingDate, bookingTime;
 
 ---
 
+## 7. Booking count for specific date/time per customer
+
+```sql
+SELECT COUNT(customerID) AS Booking_Count
+FROM Booking
+WHERE bookingDate = '2026-03-25'
+  AND bookingTime = '10:00:00';
+```
+
+<img width="1212" height="620" alt="image" src="https://github.com/user-attachments/assets/a499c9eb-350f-4079-94ca-fa30b13afd7e" />
+
+---
+
 
 

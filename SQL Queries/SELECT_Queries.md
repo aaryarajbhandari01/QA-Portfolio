@@ -76,7 +76,7 @@ ORDER BY bookingDate, bookingTime;
 
 ---
 
-## 7. Booking count for specific date/time per customer
+## 7. Booking count for specific date/time 
 
 ```sql
 SELECT COUNT(customerID) AS Booking_Count

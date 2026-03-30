@@ -2,15 +2,101 @@
 
 The following .sql files contain scripts for modifying the example database (Sports) using MySQL.
 (Find the GRD for Database here)
-- Create Table:
-- Insert Table:
-- Update Table:
-- Delete Table:
   
 ## Sample output captured from DBeaver. 
 
-<details>
-  <summary>Full Insert Queries for All Tables</summary>
+## <details>
+  <summary> Create Queries for All Other Tables</summary>
+
+  ```sql
+
+
+CREATE TABLE Customer (
+    customerID INT PRIMARY KEY,
+    fName VARCHAR(15),
+    lName VARCHAR(15),
+    email VARCHAR(35) UNIQUE,
+    age INT,
+    phoneNo VARCHAR(15) NOT NULL
+);
+
+CREATE TABLE Staff (
+    staffID INT PRIMARY KEY,
+    fName VARCHAR(15),
+    lName VARCHAR(15),
+    role VARCHAR(15),
+    salary DECIMAL CHECK(salary > 0),
+    phoneNo VARCHAR(15)
+);
+
+CREATE TABLE Manager (
+    staffID INT PRIMARY KEY,
+    department VARCHAR(15),
+    FOREIGN KEY (staffID) REFERENCES Staff(staffID)
+);
+
+CREATE TABLE Facility (
+    facilityID INT PRIMARY KEY,
+    facilityName VARCHAR(30) NOT NULL,
+    location VARCHAR(15),
+    description VARCHAR(250),
+    requirement VARCHAR(30),
+    price INT NOT NULL
+);
+
+-- Merchandise Table
+CREATE TABLE Merchandise (
+    merchID INT PRIMARY KEY,
+    merchName VARCHAR(15) NOT NULL,
+    description VARCHAR(250),
+    price INT
+);
+
+-- Order Table
+CREATE TABLE Orders (
+    orderID INT PRIMARY KEY,
+    status VARCHAR(15) CHECK (status IN ('pending', 'confirm', 'cancelled')),
+    orderDate DATE,
+    customerID INT,
+    FOREIGN KEY (customerID) REFERENCES Customer(customerID)
+);
+
+-- OrderMerch Table
+CREATE TABLE OrderMerch (
+    orderID INT,
+    merchID INT,
+    qty INT,
+    PRIMARY KEY(orderID, merchID),
+    FOREIGN KEY (orderID) REFERENCES Orders(orderID),
+    FOREIGN KEY (merchID) REFERENCES Merchandise(merchID)
+);
+
+  ```
+</details>
+
+## Create Booking
+
+```sql
+CREATE TABLE Booking (
+    bookingDate DATE,
+    bookingTime TIME,
+    bStatus VARCHAR(15) CHECK(bStatus IN ('pending', 'confirm', 'cancelled')),
+    facilityID INT,
+    customerID INT,
+    staffID INT,
+    PRIMARY KEY(bookingDate, bookingTime, facilityID, customerID, staffID),
+    FOREIGN KEY (facilityID) REFERENCES Facility(facilityID),
+    FOREIGN KEY (customerID) REFERENCES Customer(customerID),
+    FOREIGN KEY (staffID) REFERENCES Staff(staffID)
+);
+```
+---
+- The Booking table uses a composite primary key consisting of bookingDate, bookingTime, facilityID, customerID, and staffID to ensure that each booking is uniquely identified by its real-world attributes. This prevents duplicate bookings for the same facility, customer, and staff at the same time. Using a composite key avoids unnecessary surrogate IDs while enforcing data integrity naturally. However, for a complex system and a big database, a surrogate key can be used for simplicity.
+---
+
+
+## <details>
+  <summary> Insert Queries for All Other Tables</summary>
   
 ## Insert Customer
 
@@ -84,17 +170,25 @@ INSERT INTO Booking (bookingDate, bookingTime, bStatus, facilityID, customerID, 
 ```
 <img width="642" height="369" alt="Inset Data into Bookings" src="https://github.com/user-attachments/assets/8aed3400-e2d1-43ea-b8cb-c24b936788e9" />
 
-
+---
+- Note: Data for the parent table (Customer, Staff, Merchandise, Facility) has to be inserted before the child tables (Orders, OrderMerch, Booking) as they reference them.
+---
 
 ## Example Update
+
 ```sql
 UPDATE Booking
 SET bStatus = 'confirm'
 WHERE bStatus = 'pending';
 ```
+<img width="632" height="325" alt="Update Booking" src="https://github.com/user-attachments/assets/16e5aa1c-b699-42ba-9e03-1bb927574429" />
+
+---
 
 ## Example Delete
 ```sql
 DELETE FROM Booking
 WHERE bStatus = 'cancelled';
 ```
+<img width="400" height="275" alt="Delete Query Booking" src="https://github.com/user-attachments/assets/d0c42d56-ac72-46d6-997a-b8bbd0fb6868" />
+

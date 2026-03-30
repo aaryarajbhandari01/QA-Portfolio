@@ -1,68 +1,66 @@
-## Overview
+# Database Testing
 
-## 🧠 Database Schema Overview
-
-### 🗂️ Core Tables
-
-* **Customer** → Stores user details (name, email, age, phone)
-* **Staff** → Employees managing operations
-* **Manager** → Subset of staff with departments
-* **Facility** → Sports facilities with pricing and requirements
-* **Booking** → Tracks reservations (date, time, status)
-* **Orders** → Customer purchase records
-* **OrderMerch** → Many-to-many relationship for orders and products
-* **Merchandise** → Items available for sale
+This folder focuses on testing a sample **Sports Database** using MySQL. It demonstrates database creation, data insertion, query execution, and testing, which includes error and constraint verification.
 
 ---
 
-### 🔑 Key Relationships
+## 📂 Repository Structure
 
-* One **Customer → Many Bookings**
-* One **Customer → Many Orders**
-* One **Facility → Many Bookings**
-* One **Orders → Many Merchandise Items**
-* One **Staff → Manages Bookings**
-* One **Manager → Must exist in Staff (FK constraint)**
+- `System Analysis and DB Design/`
+  - Documentation on the sample database design.
+- `docs/`
+  - Supporting diagrams (e.g., GRD, screenshots of query results)
+- `.md` files for creating tables, inserting data, and running queries
+  - Documentation of SQL testing in Markdown format
+---
+
+## 🔗 Quick Links
+
+1. **Data Create, Insert, Update, and Delete**
+   - Tables with constraints
+   - Relationships and foreign keys
+   - Data manipulation and CRUD testing for Customer, Staff, Facility, Merchandise, Orders, OrderMerch, and Booking
+   - [View]([https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/docs/GRD.png](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/CREATE_INSERT_UPDATE_DELETE.md))
+2. **Basic Data Retrieval**
+   - SELECT queries with filtering and ordering
+   - https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/SELECT_Queries.md
+3. **GROUP BY Queries**
+   - Aggregation examples (COUNT, SUM, AVG, MIN, MAX)
+   - https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/GROUP_BY_Queries.md
+4. **JOIN Queries**
+   - Relational queries across multiple tables
+   - Verifying correct query output and ensuring accurate joins and relationships
+   - https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/JOIN_Queries.md
+5. **Subqueries**
+   - Validating data integrity and verifying data relationships across multiple tables
+   - Advanced SQL logic
+   - https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/Subquery.md
+6. **Error Scenarios**
+   - Negative testing and constraint validation:
+     - Duplicate primary keys
+     - Foreign key violations
+     - Checking constraints (CHECK, NOT NULL, UNIQUE)
+     - Invalid columns and data types
+     - Invalid ENUM/status values
+   - Screenshots included for results
+   - https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/db_Testing.md
 
 ---
 
-## 📂 SQL Query Categories
+## 📊 GRD Diagram
 
-This repository is organised into structured SQL files:
+The **Graphical Relational Diagram (GRD)** for the database is available here:
 
-| File Name                 | Description                                |
-| ------------------------- | ------------------------------------------ |
-| `SELECT_Queries.md`       | Basic data retrieval, filtering, ordering  |
-| `JOIN_Queries.md`         | Multi-table relationships and joins        |
-| `GROUP_BY_Queries.md`     | Aggregation and analytical queries         |
-| `INSERT_UPDATE_DELETE.md` | Data manipulation and CRUD testing         |
-| `Subquery.md`        | Advanced SQL logic                         |
-| `Error_Scenarios.md`      | Negative testing and constraint validation |
+![GRD Diagram](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/docs/GRD.png)
+
+[View Full-Size GRD Diagram](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/docs/GRD.png)
 
 ---
 
-## 🧪 QA Testing 
+## Notes
 
-### ✅ Functional Testing
+- The testing covers **valid and invalid scenarios** to demonstrate enforcement of data integrity, constraints, and relational logic.
+- Screenshots of DBeaver output are included to provide visual validation of each scenario.
 
-* Verifying correct query outputs
-* Ensuring accurate joins and relationships
-
-### ⚠️ Negative Testing
-
-* Invalid inserts (NULL, wrong data types)
-* Foreign key violations
-* Duplicate primary keys
-
-### 🔍 Data Validation
-
-* Checking constraints (CHECK, NOT NULL, UNIQUE)
-* Verifying aggregated results
-
-### 🧩 Edge Case Testing
-
-* Empty results (no bookings)
-* Missing relationships
-* Partial data scenarios
 
 

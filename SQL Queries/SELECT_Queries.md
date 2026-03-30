@@ -5,7 +5,7 @@ The following queries demonstrate simple retrieval, filtering with conditions, a
 
 
 
-## List all customers ordered by last name
+## 1. List all customers ordered by last name
 
 ```sql
 SELECT fName, lName, email
@@ -17,7 +17,7 @@ ORDER BY lName ASC;
 
 ---
 
-## Facility count
+## 2. Facility count
 
 ```sql
 SELECT COUNT(*) AS total_facilities 
@@ -28,7 +28,7 @@ FROM Facility;
 
 ---
 
-## Facilities with requirements and prices
+## 3. Facilities with requirements and prices
 
 ```sql
 SELECT facilityName as Facility, requirement, price 
@@ -39,7 +39,7 @@ FROM Facility;
 
 ---
 
-## Merchandise with price inder $30
+## 4. Merchandise with price inder $30
 
 ```sql
 SELECT merchName, price
@@ -51,7 +51,7 @@ WHERE price < 30;
 
 ---
 
-## Bookings on Monday
+## 5. Bookings on Monday
 
 ```sql
 SELECT *
@@ -63,7 +63,7 @@ WHERE DAYOFWEEK(bookingDate) = 2;
 
 ---
 
-## Confirmed bookings for a specific facility ordered by date and time
+## 6. Confirmed bookings for a specific facility ordered by date and time
 
 ```sql
 SELECT bookingDate, bookingTime, customerID, staffID

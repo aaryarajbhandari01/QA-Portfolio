@@ -48,7 +48,7 @@ GROUP BY
 
 ---
 
-## Query 4. Total merchandise revenue
+## 4. Total merchandise revenue
 
 ```sql
 SELECT SUM(m.price * om.qty) AS total_revenue, m.merchID
@@ -61,7 +61,7 @@ GROUP BY merchID;
 
 ---
 
-## Query 5. Bookings per facility
+## 5. Bookings per facility
 
 ```sql
  SELECT f.facilityName,

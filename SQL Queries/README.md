@@ -20,21 +20,26 @@ This folder focuses on testing a sample **Sports Database** using MySQL. It demo
    - Tables with constraints
    - Relationships and foreign keys
    - Data manipulation and CRUD testing for Customer, Staff, Facility, Merchandise, Orders, OrderMerch, and Booking
-   - [View](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/docs/GRD.png](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/CREATE_INSERT_UPDATE_DELETE.md)
+   - [View CREATE_INSERT_UPDATE_DELETE.md](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/CREATE_INSERT_UPDATE_DELETE.md)
+
 2. **Basic Data Retrieval**
    - SELECT queries with filtering and ordering
-   - https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/SELECT_Queries.md
+   - [View SELECT_Queries.md)(https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/CREATE_INSERT_UPDATE_D](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/SELECT_Queries.md)
+   - 
 3. **GROUP BY Queries**
    - Aggregation examples (COUNT, SUM, AVG, MIN, MAX)
-   - https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/GROUP_BY_Queries.md
+   - [View GROUP_BY_Queries.md](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/GROUP_BY_Queries.md)
+     
 4. **JOIN Queries**
    - Relational queries across multiple tables
    - Verifying correct query output and ensuring accurate joins and relationships
-   - https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/JOIN_Queries.md
+   - [View JOIN_Queries.md](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/JOIN_Queries.md)
+     
 5. **Subqueries**
    - Validating data integrity and verifying data relationships across multiple tables
    - Advanced SQL logic
-   - https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/Subquery.md
+   - [View Subquery.md](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/Subquery.md)
+   
 6. **Error Scenarios**
    - Negative testing and constraint validation:
      - Duplicate primary keys
@@ -43,8 +48,8 @@ This folder focuses on testing a sample **Sports Database** using MySQL. It demo
      - Invalid columns and data types
      - Invalid ENUM/status values
    - Screenshots included for results
-   - https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/db_Testing.md
-
+   - [View db_Testing.md](https://github.com/aaryarajbhandari01/QA-Portfolio/blob/main/SQL%20Queries/db_Testing.md)
+     
 ---
 
 ## 📊 GRD Diagram

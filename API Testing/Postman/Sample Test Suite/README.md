@@ -62,10 +62,10 @@ Base URL: `https://thinking-tester-contact-list.herokuapp.com`
 Create environment with:
 baseURL = https://thinking-tester-contact-list.herokuapp.com
 
-regEmail = your_email
-regPassword = your_password
-authToken = (auto generated)
-contactId = (auto generated)
+- regEmail = your_email
+- regPassword = your_password
+- authToken = (auto generated)
+- contactId = (auto generated)
 
 
 ### 3. Run Collection

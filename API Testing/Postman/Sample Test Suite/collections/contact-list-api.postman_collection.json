@@ -1,0 +1,1136 @@
+{
+  "info": {
+    "_postman_id": "d73d8e67-b561-4c45-b941-2644c51763a7",
+    "name": "Contact List API Test Suite",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "26111434"
+  },
+  "item": [
+    {
+      "name": "Positive Scenario",
+      "item": [
+        {
+          "name": "Register/Login",
+          "item": [
+            {
+              "name": "Register User (Valid Cred)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"User created successfully\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([201, 202]);",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Id is present in response.\", function () {",
+                      "    var jsonData = pm.response.json();",
+                      "    pm.expect(jsonData.user).to.have.property('_id');",
+                      "    pm.expect(jsonData.user._id).to.not.be.null;",
+                      "});",
+                      " ",
+                      "",
+                      "pm.test(\"Token is present in response.\", function () {",
+                      "   ",
+                      "    var jsonData = pm.response.json();",
+                      "    pm.expect(jsonData).to.have.property('token');",
+                      "    pm.expect(pm.response.json().token).to.not.be.null;",
+                      "",
+                      "// Set the authToken environment variable",
+                      "    pm.environment.set(\"authToken\", jsonData.token);",
+                      "    console.log(\"Response token set: \", jsonData.token );",
+                      "});",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"firstName\": \"{{regFName}}\",\n    \"lastName\": \"{{regLName}}\",\n    \"email\": \"{{regEmail}}\",\n    \"password\": \"{{regPassword}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/users",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Login - Registered User (Valid Cred))",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"User logged in successfully.\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Token is returned\", function () {",
+                      "    var jsonData = pm.response.json();",
+                      "   ",
+                      "    pm.expect(jsonData).to.have.property('token');",
+                      "    pm.expect(pm.response.json().token).to.not.be.null;",
+                      "    ",
+                      "    // setting environment variable - token",
+                      "    pm.environment.set(\"authToken\", jsonData.token);",
+                      "    console.log(\"Response token set: \", jsonData.token );",
+                      "",
+                      "    });"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"{{regEmail}}\",\n    \"password\": \"{{regPassword}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/users/login",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "users",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Contacts",
+          "item": [
+            {
+              "name": "Add Contact (Valid)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Contact added successfully\", function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "",
+                      "pm.test(\"Id is returned\", function () {",
+                      "    var jsonData = pm.response.json();",
+                      "    pm.expect(jsonData).to.have.property('_id');",
+                      "    pm.expect(jsonData._id).to.not.be.null;",
+                      "",
+                      "    pm.environment.set(\"contactId\", jsonData._id);",
+                      "    console.log(\"id set to \", jsonData._id);",
+                      "});",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{authToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"firstName\": \"John\",\n    \"lastName\": \"Doe\",\n    \"birthdate\": \"1970-01-01\",\n    \"email\": \"jdoe@fake.com\",\n    \"phone\": \"8005555555\",\n    \"street1\": \"1 Main St.\",\n    \"street2\": \"Apartment A\",\n    \"city\": \"Anytown\",\n    \"stateProvince\": \"KS\",\n    \"postalCode\": \"12345\",\n    \"country\": \"USA\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/contacts",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "contacts"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Contact (Valid)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Contact updated successfully\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "    pm.expect(pm.response.json()).to.have.property('firstName');",
+                      "    pm.expect(pm.response.json().firstName).to.eql(\"Jane\"); ",
+                      "",
+                      "    // setting env variable to chain put and get request",
+                      "    pm.environment.set(\"updatedContactFname\", pm.response.json().firstName);",
+                      "",
+                      "});",
+                      "",
+                      "pm.test(\"Response has correct Id\", function(){",
+                      "    var jsonData = pm.response.json();",
+                      "    pm.expect(jsonData).to.have.property('_id');",
+                      "    pm.expect(jsonData._id).to.eql(pm.environment.get(\"contactId\"));",
+                      "})",
+                      "",
+                      "pm.test(\"First name updated\", function(){",
+                      "    var jsonData = pm.response.json();",
+                      "    pm.expect(jsonData).to.have.property('_id');",
+                      "    pm.expect(jsonData._id).to.eql(pm.environment.get(\"contactId\"));",
+                      "})",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{authToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Doe\",\n    \"birthdate\": \"1970-01-01\",\n    \"email\": \"jdoe@fake.com\",\n    \"phone\": \"8005555555\",\n    \"street1\": \"1 Main St.\",\n    \"street2\": \"Apartment A\",\n    \"city\": \"Anytown\",\n    \"stateProvince\": \"KS\",\n    \"postalCode\": \"12345\",\n    \"country\": \"USA\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/contacts/{{contactId}}",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "contacts",
+                    "{{contactId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Contact (Valid)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "",
+                      "",
+                      "pm.test(\"Id is correct\", function () {",
+                      "    var jsonData = pm.response.json();",
+                      "    pm.expect(jsonData._id).to.eql(pm.environment.get(\"contactId\"));",
+                      "});",
+                      "",
+                      "pm.test(\"Updated first name is returned correctly\", function () {",
+                      "    var jsonData = pm.response.json();",
+                      "    pm.expect(jsonData.firstName).to.eql(pm.environment.get(\"updatedContactFname\"));",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{authToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{baseURL}}/contacts/{{contactId}}",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "contacts",
+                    "{{contactId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Contact (Valid) - Cleanup",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Contact deleted successfully\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Contact deleted message is returned\", function () {",
+                      "    pm.expect(pm.response.text()).to.include(\"Contact deleted\");",
+                      "    if (pm.response.code === 200) {",
+                      "    pm.environment.set(\"deletedcontactID\", pm.variables.get(\"contactId\"));}",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{authToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/contacts/{{contactId}}",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "contacts",
+                    "{{contactId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get list of contacts (Valid)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Response has array of objects\", function () {",
+                      "    const jsonData = pm.response.json();",
+                      "   ",
+                      "    jsonData.forEach(contact => {",
+                      "        pm.expect(contact).to.be.an(\"object\");",
+                      "    });",
+                      "});",
+                      "",
+                      "pm.test(\"Each contact has required fields\", function () {",
+                      "",
+                      "    const jsonData = pm.response.json();",
+                      "    const requiredField = [\"_id\", \"firstName\", \"lastName\", \"email\"];  ",
+                      "    let failCount = 0; ",
+                      "",
+                      "    jsonData.forEach((contact, i) => {",
+                      "        requiredField.forEach(field => {",
+                      "            try{",
+                      "                pm.expect(contact).to.have.property(field);",
+                      "            } catch (e) {",
+                      "                failCount ++;",
+                      "                console.log(`Contact ${i} is missing field ${field}`);",
+                      "                ",
+                      "                ",
+                      "            }",
+                      "               ",
+                      "            ",
+                      "",
+                      "        });",
+                      "    })  ;",
+                      "",
+                      "    if (failCount > 0) {",
+                      "        //  pm.expect.fail(failCount, \"`Found ${failCount} missing properties total`\");",
+                      "         pm.expect.fail(failCount, 0, `Found ${failCount} missing required properties`, \"===\");",
+                      "",
+                      "    }",
+                      "   ",
+                      "",
+                      "   ",
+                      "",
+                      "    // jsonData.forEach(contact => {",
+                      "    //     pm.expect(contact).to.have.property(\"_id\");",
+                      "    //     pm.expect(contact).to.have.property(\"firstName\");",
+                      "    //     pm.expect(contact).to.have.property(\"lastName\");",
+                      "    //     pm.expect(contact).to.have.property(\"email\");",
+                      "    // });",
+                      "    ",
+                      "});",
+                      "",
+                      "pm.test(\"Emails are valid format\", function () {",
+                      "    const jsonData = pm.response.json();",
+                      "    jsonData.forEach(contact => {",
+                      "        pm.expect(contact.email).to.match(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/);",
+                      "    });",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{authToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{baseURL}}/contacts",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "contacts"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Negative Scenario",
+      "item": [
+        {
+          "name": "Contacts",
+          "item": [
+            {
+              "name": "Add Contact (Unauthorised)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Unauthorised user cannot add contact\", function () {",
+                      "    pm.response.to.have.status(401);",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"firstName\": \"John\",\n    \"lastName\": \"Doe\",\n    \"birthdate\": \"1970-01-01\",\n    \"email\": \"jdoe@fake.com\",\n    \"phone\": \"8005555555\",\n    \"street1\": \"1 Main St.\",\n    \"street2\": \"Apartment A\",\n    \"city\": \"Anytown\",\n    \"stateProvince\": \"KS\",\n    \"postalCode\": \"12345\",\n    \"country\": \"USA\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/contacts",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "contacts"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Add Contact (Missing Required Fields)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"User cannot add contact with missing field\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"First name is required error message is returned\", function () {",
+                      "    const jsonData = pm.response.json();",
+                      "    pm.expect(jsonData).to.have.property(\"errors\");",
+                      "",
+                      "    pm.expect(jsonData.errors).to.have.property(\"firstName\");",
+                      "    pm.expect(jsonData.errors.firstName).to.have.property(\"message\")",
+                      "    pm.expect(jsonData.errors.firstName.message).to.equal(\"Path `firstName` is required.\");",
+                      "",
+                      "});",
+                      "",
+                      "pm.test(\"Last name is required error message is returned\", function () {",
+                      "    const jsonData = pm.response.json();",
+                      "    pm.expect(jsonData).to.have.property(\"errors\");",
+                      "",
+                      "    pm.expect(jsonData.errors).to.have.property(\"lastName\");",
+                      "    pm.expect(jsonData.errors.lastName).to.have.property(\"message\");",
+                      "    pm.expect(jsonData.errors.lastName.message).to.equal(\"Path `lastName` is required.\");",
+                      "});",
+                      "",
+                      "pm.test(\"Email is required error message is returned\", function () {",
+                      "    const jsonData = pm.response.json();",
+                      "    pm.expect(jsonData).to.have.property(\"errors\");",
+                      "",
+                      "    pm.expect(jsonData.errors).to.have.property(\"email\");",
+                      "    pm.expect(jsonData.errors.firstName).to.have.property(\"message\")",
+                      "    pm.expect(jsonData.errors.firstName.message).to.equal(\"Path `email` is required.\");",
+                      "",
+                      "});",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{authToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    // \"firstName\": \"John\",\n    // \"lastName\": \"Doe\",\n    \"birthdate\": \"1970-01-01\",\n    \"email\": \"jdoe@fake.com\",\n    \"phone\": \"8005555555\",\n    \"street1\": \"1 Main St.\",\n    \"street2\": \"Apartment A\",\n    \"city\": \"Anytown\",\n    \"stateProvince\": \"KS\",\n    \"postalCode\": \"12345\",\n    \"country\": \"USA\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/contacts",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "contacts"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Contact (Remove Email)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"User cannot update contact with missing email\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Email is required error message is returned\", function () {",
+                      "    const jsonData = pm.response.json();",
+                      "    pm.expect(jsonData).to.have.property(\"errors\");",
+                      "    pm.expect(jsonData.errors).to.have.property(\"email\");",
+                      "    pm.expect(jsonData.errors.firstName).to.have.property(\"message\")",
+                      "    pm.expect(jsonData.errors.firstName.message).to.equal(\"Path `email` is required.\");",
+                      "",
+                      "});",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{authToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"firstName\": \"John\",\n    \"lastName\": \"Doe\",\n    \"birthdate\": \"1970-01-01\",\n    // \"email\": \"\",\n    \"phone\": \"8005555555\",\n    \"street1\": \"1 Main St.\",\n    \"street2\": \"Apartment A\",\n    \"city\": \"Anytown\",\n    \"stateProvince\": \"KS\",\n    \"postalCode\": \"12345\",\n    \"country\": \"USA\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/contacts/{{contactId}}",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "contacts",
+                    "{{contactId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Contact (Invalid ID)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Correct status code (400) is returned\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "   ",
+                      "});",
+                      "",
+                      "pm.test(\"Invalid contact ID error message is returned\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "    pm.response.to.have.body(\"Invalid Contact ID\");",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{authToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{baseURL}}/contacts/0000",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "contacts",
+                    "0000"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Add Contact (Last name too long)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Correct status code (400) is returned\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Last name cannot be more than 20 characters\", function () {",
+                      "",
+                      "    const jsonData = pm.response.json();",
+                      "    pm.expect(jsonData).to.have.property(\"errors\");",
+                      "    pm.expect(jsonData.errors).to.have.property(\"lastName\");",
+                      "    pm.expect(jsonData.errors.lastName.message).to.include(\"is longer than the maximum allowed length (20).\");",
+                      "",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTJlYTMyOThhY2MyODAwMTU2OTM1NTAiLCJpYXQiOjE3NjQ2NjQ2MzN9.DiSrdP994ioYXlmfJ19rIxIrJxyDzfIbK6LwlSB6vZg",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"firstName\": \"Aria\",\n    \"lastName\": \"Rferferferfrefergfregergregergergergergregergerger\",\n    \"birthdate\": \"1970-01-01\",\n    \"email\": \"jdoe1@fake.com\",\n    \"phone\": \"8005555555\",\n    \"street1\": \"1 Main St.\",\n    \"street2\": \"Apartment A\",\n    \"city\": \"Anytown\",\n    \"stateProvince\": \"KS\",\n    \"postalCode\": \"12345\",\n    \"country\": \"USA\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://thinking-tester-contact-list.herokuapp.com/contacts",
+                  "protocol": "https",
+                  "host": [
+                    "thinking-tester-contact-list",
+                    "herokuapp",
+                    "com"
+                  ],
+                  "path": [
+                    "contacts"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Contact (Invalid birthday)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"User cannot update contact with invalid birthday\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});",
+                      "pm.test(\"Birthday is invalid error message is returned\", function () {",
+                      "    pm.expect(pm.response.text()).to.include(\"Birthdate is invalid\");",
+                      "});",
+                      "    ",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTJlYTMyOThhY2MyODAwMTU2OTM1NTAiLCJpYXQiOjE3NjQ2NjQ2MzN9.DiSrdP994ioYXlmfJ19rIxIrJxyDzfIbK6LwlSB6vZg",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"firstName\": \"Vera\",\n    \"lastName\": \"Wang\",\n    \"birthdate\": \"190-01-01\",\n    \"email\": \"jdoe@fake\",\n    \"phone\": \"8005555555\",\n    \"street1\": \"1 Main St.\",\n    \"street2\": \"Apartment A\",\n    \"city\": \"Anytown\",\n    \"stateProvince\": \"KS\",\n    \"postalCode\": \"12345\",\n    \"country\": \"USA\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://thinking-tester-contact-list.herokuapp.com/contacts/692ead33378a560015922823",
+                  "protocol": "https",
+                  "host": [
+                    "thinking-tester-contact-list",
+                    "herokuapp",
+                    "com"
+                  ],
+                  "path": [
+                    "contacts",
+                    "692ead33378a560015922823"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Contact (Invalid email)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"User cannot update contact with invalid email\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Invalid email error message returned\", function () {",
+                      "    pm.expect(pm.response.text()).to.include(\"Email is invalid\");",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTJlYTMyOThhY2MyODAwMTU2OTM1NTAiLCJpYXQiOjE3NjQ2NjQ2MzN9.DiSrdP994ioYXlmfJ19rIxIrJxyDzfIbK6LwlSB6vZg",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"firstName\": \"Vera\",\n    \"lastName\": \"Wang\",\n    \"birthdate\": \"1970-01-01\",\n    \"email\": \"jdoe@fake\",\n    \"phone\": \"8005555555\",\n    \"street1\": \"1 Main St.\",\n    \"street2\": \"Apartment A\",\n    \"city\": \"Anytown\",\n    \"stateProvince\": \"KS\",\n    \"postalCode\": \"12345\",\n    \"country\": \"USA\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://thinking-tester-contact-list.herokuapp.com/contacts/{{contactId}}",
+                  "protocol": "https",
+                  "host": [
+                    "thinking-tester-contact-list",
+                    "herokuapp",
+                    "com"
+                  ],
+                  "path": [
+                    "contacts",
+                    "{{contactId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Deleted Contact (Not Found)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"User cannot retrieve deleted contact detail\", function () {",
+                      "    pm.response.to.have.status(404);",
+                      "});",
+                      "",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{authToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{baseURL}}/contacts/{{deletedcontactID}}",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "contacts",
+                    "{{deletedcontactID}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Register/Login",
+          "item": [
+            {
+              "name": "Register User (Missing Required Fields)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"User creation unsuccessfully\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"First name is required error message is returned\", function () {",
+                      "   pm.expect(pm.response.text()).to.include(\"`firstName` is required\");",
+                      "});",
+                      "",
+                      "pm.test(\"Last name is required error message is returned\", function () {",
+                      "   pm.expect(pm.response.text()).to.include(\"`lastName` is required\");",
+                      "});",
+                      "",
+                      "pm.test(\"Email is invalid error message is returned\", function () {",
+                      "   pm.expect(pm.response.text()).to.include(\"Email is invalid\");",
+                      "});",
+                      "",
+                      "pm.test(\"Password is required error message is returned\", function () {",
+                      "   pm.expect(pm.response.text()).to.include(\"`password` is required\");",
+                      "});",
+                      "",
+                      "",
+                      "",
+                      " ",
+                      "",
+                      "",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"firstName\": \"\",\n    \"lastName\": \"\",\n    \"email\": \"\",\n    \"password\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/users",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Register User (Duplicate Email)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"User creation unsuccessfully\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Email address already in use error message is returned\", function () {",
+                      "   pm.expect(pm.response.text()).to.include(\"Email address is already in use\");",
+                      "});",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"firstName\": \"{{regFName}}\",\n    \"lastName\": \"{{regLName}}\",\n    \"email\": \"{{regEmail}}\",\n    \"password\": \"{{regPassword}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/users",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Login (Invalid Cred)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"User login unsuccessfull.\", function () {",
+                      "    pm.response.to.have.status(401);",
+                      "});",
+                      "",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"invalidemail\",\n    \"password\": \"password\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/users/login",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "users",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -14,7 +14,7 @@ The project follows the **Page Object Model (POM)** design pattern to keep test 
 
 ## Project Requirements
 
-See [REQUIREMENTS.md](./REQUIREMENTS.md) for the planned framework features, test scenarios and implementation.
+See [REQUIREMENTS.md](https://github.com/aaryarajbhandari01/playwright-orangeHRM-demo/blob/main/requirements.md )for the planned framework features, test scenarios and implementation.
 
 ## Getting Started
 
